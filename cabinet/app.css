@@ -42,3 +42,31 @@ thead{background:#edf3ee}th{font-size:12px}td{font-variant-numeric:tabular-nums}
 @media(max-width:640px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{min-height:128px;padding:12px}.metric-value{font-size:clamp(19px,5.5vw,28px);overflow-wrap:anywhere}.metric-label{font-size:11px}.metric-delta{font-size:10px;max-width:100%;overflow-wrap:anywhere}.chart{min-height:150px}.workspace-kicker{font-size:9px}}
 @media(max-width:340px){.metrics{grid-template-columns:1fr}}
 @media print{.metric{min-height:0}.workspace-kicker{color:#333}}
+
+/* Editorial workspace: lead with a single operational decision */
+:root{--bg:#f4f4ed;--sidebar:#19302a;--sidebar-soft:#25443a;--panel-soft:#f6f7f0;--accent:#245641;--accent-strong:#173d2d;--line:#dde2d8}
+.sidebar{background:var(--sidebar)}
+.page{max-width:1530px;margin:0 auto}
+.topbar{border-bottom-color:var(--line)}
+.review-overview,.review-case{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,34px);margin:0 0 20px;background:#fff}
+.review-overview,.review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:22px}
+.review-overview{background:#e7eee2;border-color:#d6e0d1;align-items:center}
+.review-kicker{font-size:.68rem;letter-spacing:.13em;font-weight:750;color:#3e6153;margin:0 0 8px}
+.review-overview h2,.review-case h2{color:#152f25;font-weight:690;font-size:clamp(1.45rem,3vw,2.4rem);line-height:1.04;letter-spacing:-.043em;margin:0 0 10px;text-wrap:balance}
+.review-overview p:not(.review-kicker),.review-head p:not(.review-kicker){color:#41584d;margin:0;max-width:62ch}
+.review-overview-actions,.review-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.review-overview-actions{flex-shrink:0}
+.review-status{background:#fffae7;color:#614719;border:1px solid #e8d7a4;padding:5px 10px;border-radius:20px;white-space:nowrap;font-size:12px;font-weight:680;display:inline-block}
+.review-evidence{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(14px,3vw,26px);border-block:1px solid var(--line);margin:20px 0;padding:20px 0}
+.review-evidence .video{aspect-ratio:16/9;object-fit:contain;display:block;width:100%;background:#162b22}
+.review-sources{margin:0;background:#f6f7f1;border-radius:8px;padding:0 14px}
+.review-sources div{padding:10px 0;border-bottom:1px solid var(--line)}
+.review-sources div:last-child{border-bottom:none}
+.review-sources dt{font-size:12px;color:var(--muted)}
+.review-sources dd{font-size:15px;margin:3px 0 0;font-weight:650}
+.review-controls .button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}
+.review-controls .button,.camera-archive summary{min-height:44px}
+.camera-archive{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;margin-bottom:16px}
+.camera-archive summary{cursor:pointer;line-height:44px;font-weight:650}
+@media(max-width:720px){.review-head,.review-overview{flex-direction:column;gap:14px}.review-evidence{grid-template-columns:minmax(0,1fr)}.review-overview-actions{width:100%;justify-content:space-between}.review-controls .table-link{min-height:44px}}
+@media(max-width:640px){.topbar-date{display:block;font-size:10px;order:4;flex-basis:100%}.global-search{min-width:0}.global-search input{min-width:0;width:100%}}
