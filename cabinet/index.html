@@ -4,48 +4,60 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10252c">
-  <title>AgroKontur — кабинет хозяйства</title>
+  <title>АгроКонтур — кабинет хозяйства</title>
   <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="dashboard.css"><link rel="icon" href="../media/contour.svg">
 </head>
 <body>
   <a class="skip-link" href="#content">К содержимому</a>
-  <div class="prototype-note">Прототип с демонстрационными данными</div>
   <div class="app-shell">
     <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
     <aside class="sidebar" id="sidebar" aria-label="Разделы кабинета">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">A</span><div><strong>AgroKontur</strong><small>Кабинет хозяйства</small></div></div>
+      <a class="brand" href="../index.html"><img width="40" src="../media/contour.svg" alt=""><div><strong>АгроКонтур</strong><small>← К решениям</small></div></a>
       <nav id="main-nav" class="main-nav" aria-label="Основная навигация"></nav>
-      <div class="sidebar-profile"><span class="profile-dot"></span><div><strong>Дамир</strong><small>Администратор</small></div></div>
+      <div class="sidebar-profile"><button id="reset">Сбросить демо</button><a href="../index.html#contacts">Связаться ↗</a></div>
     </aside>
     <main class="workspace" id="content">
       <header class="topbar">
         <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Открыть разделы" aria-controls="sidebar" aria-expanded="false">Меню</button>
-        <label class="global-search"><span class="sr-only">Поиск по хозяйству</span><input id="global-search" type="search" placeholder="Поиск: корова, задача, документ…" autocomplete="off"></label>
-        <span class="topbar-date">19 декабря 2026 г.</span>
+        <label class="global-search"><span class="sr-only">Поиск по хозяйству</span><input id="global-search" type="search" placeholder="Поиск по хозяйству…" autocomplete="off"></label>
+        <span class="topbar-date">Демо · 19.12.2026</span>
         <button class="button ghost" id="export-button" type="button">Экспорт CSV</button>
         <button class="button accent" id="assistant-button" type="button" aria-controls="assistant-panel" aria-expanded="false">Помощник</button>
       </header>
-      <div class="page" id="page" tabindex="-1"></div>
+      <p id="storage-note" hidden>Хранилище браузера недоступно. Изменения сохранятся только до перезагрузки.</p><div class="page" id="page" tabindex="-1"></div>
     </main>
   </div>
   <aside class="assistant-panel" id="assistant-panel" aria-label="ИИ-помощник" hidden>
     <div class="assistant-head"><strong>Помощник по хозяйству</strong><button class="icon-button" id="assistant-close" type="button" aria-label="Закрыть помощника">×</button></div>
-    <div class="assistant-messages" id="assistant-messages"><div class="message assistant">Спросите о надое, здоровье, топливе или задачах. Ответ содержит ссылки на источники.</div></div>
+    <div class="assistant-messages" id="assistant-messages"><div class="message assistant">Учебные ответы по ключевым словам. Спросите о надое, кормах, полях, топливе или задачах.</div></div>
     <form class="assistant-form" id="assistant-form"><label class="sr-only" for="assistant-input">Вопрос помощнику</label><input id="assistant-input" placeholder="Например: кого проверить сегодня?" required><button class="button accent" type="submit">Спросить</button></form>
   </aside>
   <dialog id="task-dialog" class="dialog">
     <form id="task-form" method="dialog">
       <div class="dialog-head"><h2>Новая задача</h2><button class="icon-button" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
-      <label>Название<input name="title" required placeholder="Осмотреть корову KRS-1042"></label>
+      <label>Название<input name="title" maxlength="160" required placeholder="Осмотреть корову KRS-1042"></label>
       <div class="form-grid"><label>Раздел<select name="area"><option>Здоровье</option><option>Репродукция</option><option>Кормление</option><option>Техника</option><option>Документы</option></select></label><label>Приоритет<select name="priority"><option value="high">Высокий</option><option value="medium" selected>Средний</option><option value="low">Низкий</option></select></label></div>
-      <label>Ответственный<input name="owner" value="Дамир" required></label>
-      <label>Комментарий<textarea name="note" rows="3" placeholder="Что нужно проверить"></textarea></label>
+      <label>Ответственный<input name="owner" maxlength="80" placeholder="Должность или имя" required></label>
+      <label>Срок в учебном календаре<input name="due" type="datetime-local" min="2026-12-19T09:42" value="2026-12-19T16:00" required></label><label>Комментарий<textarea name="note" maxlength="1000" rows="3" placeholder="Что нужно проверить"></textarea></label>
       <button class="button accent full" type="submit">Создать задачу</button>
     </form>
   </dialog>
   <dialog id="record-dialog" class="dialog"><div id="record-content"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="finish" class="dialog">
+    <form id="result-form">
+      <div class="dialog-head"><h2>Завершение задачи</h2><button type="button" class="icon-button" data-close-dialog aria-label="Закрыть">×</button></div>
+      <strong id="task-name"></strong>
+      <label>Результат проверки<textarea name="result" maxlength="1000" required rows="4" placeholder="Что выяснили и что сделали"></textarea></label>
+      <button class="button accent">Записать результат</button>
+    </form>
+  </dialog>
+  <script src="../media/demo.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="modules.js"></script>
+  <script src="dashboard.js"></script>
 </body>
 </html>

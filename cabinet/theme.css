@@ -1,0 +1,85 @@
+@font-face{font-family:Manrope;font-weight:500;src:url(../media/fonts/Manrope-Medium.woff2);font-display:swap}
+@font-face{font-family:Manrope;font-weight:700;src:url(../media/fonts/Manrope-Bold.woff2);font-display:swap}
+:root{--accent:#265937;--accent-strong:#173d23;--bg:#f5f5ef;--text:#162c20;--line:#dfe6db;--muted:#556455}
+body,input,button,textarea,select{font-family:Manrope,sans-serif;font-weight:500}
+.sidebar{background:#10281e;overflow:hidden}
+.main-nav{overflow:auto;scrollbar-color:#476450 transparent;scrollbar-width:thin}
+.brand,.sidebar-profile a{color:white;text-decoration:none}
+.brand img{filter:brightness(0) saturate(100%) invert(95%) sepia(8%) saturate(1652%) hue-rotate(25deg)}
+.sidebar-profile{justify-content:space-between;font-size:12px;min-height:54px}
+#reset{border:0;background:none;color:#deefa7;font-size:inherit;padding:0}
+.nav-link[aria-current=page]{background:#dff4a9;color:#112b1a;box-shadow:none;font-weight:700}
+.nav-link[aria-current=page] .nav-number{color:inherit}
+.nav-group{font-size:10px;letter-spacing:.09em}
+.nav-link{padding:9px 12px;min-height:38px}
+.page,.page>*, .workspace,.card,.list li>*,.investigation>*,.practice a>*{min-width:0}
+.page{max-width:1720px;margin:auto}
+.metric,.card,.table-wrapper,.dialog{border-radius:17px}
+.card{box-shadow:none}
+.metric{min-height:110px}
+.metric-value{font-size:clamp(24px,2.1vw,34px);overflow-wrap:anywhere}
+.button,.filters .button{border-radius:25px;padding-inline:18px}
+.button.accent{background:#235537;color:white}
+.topbar-date{color:var(--accent);font-weight:700}
+.practice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.practice a{display:flex;align-items:center;gap:14px;border-radius:18px;color:var(--text);background:white;border:1px solid var(--line);padding:13px;text-decoration:none;transition:background .2s}
+.practice a:hover{background:#e9f5cd}
+.practice img{width:clamp(62px,5vw,96px);aspect-ratio:.9;object-fit:cover;border-radius:11px}
+.practice small,.decision small{display:block;font-size:12px;line-height:1.45;color:var(--muted);margin-bottom:6px}
+.practice strong{display:block;line-height:1.36;font-size:clamp(14px,1.05vw,19px);letter-spacing:-.02em}
+.practice span{margin-left:auto;align-self:start;color:var(--accent)}
+.investigation{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(24px,4vw,64px);align-items:start;margin:18px 0 28px;background:white;border:1px solid var(--line);border-radius:24px;padding:clamp(16px,2.2vw,44px)}
+.evidence img,.field-plan{display:block;aspect-ratio:2/1;width:100%;object-fit:cover;border-radius:16px}
+.observations>div,.links{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;border-bottom:1px solid var(--line);padding:14px 0}
+.observations span{color:var(--muted)}
+.decision h2{font-size:clamp(24px,2.15vw,44px);line-height:1.14;letter-spacing:-.045em;margin:10px 0 22px}
+.decision ol{padding:0;list-style:none}
+.decision li{margin:0 0 17px;line-height:1.55}
+.decision li>strong{display:block;color:var(--accent);margin-bottom:3px}
+.links{justify-content:flex-start;border:0;gap:12px 22px}
+.related{grid-column:1/-1;border-top:1px solid var(--line);padding:18px 0 0}
+.field-plan{background:repeating-linear-gradient(-20deg,#456733 0 4px,#507540 5px 10px);position:relative;min-height:190px}
+.field-plan button{border:2px dashed white;position:absolute;color:white;background:#234a32;top:16%;left:10%;padding:10px 13px;border-radius:18px}
+.field-plan button+button{top:52%;left:55%}
+.field-plan button[aria-pressed=true]{background:#e1f8a9;color:var(--text)}
+.field-plan span{color:white;position:absolute;bottom:12px;left:12px;font-size:12px}
+#reading{min-height:3em;margin:12px 0}
+.list li{flex-wrap:wrap;gap:10px}
+.check-row{flex:1 1 200px;cursor:pointer}
+.check-row input{min-width:20px;height:20px;accent-color:var(--accent)}
+.list-title,.list-meta,.result,.message,dialog,.table-wrapper th{overflow-wrap:anywhere}
+.check-row.completed .list-title{text-decoration:none}
+.result{font-size:14px;color:var(--accent);display:block;margin-top:8px;text-decoration:none}
+.dialog input,.dialog select,select[data-selected-cow]{min-width:0;max-width:100%;padding:10px;border:1px solid var(--line);border-radius:9px}
+.dialog{max-height:92dvh;overflow:auto}
+.dialog form{display:grid;gap:12px}
+#storage-note{margin:18px}
+#page .assistant-messages{max-height:40vh;overflow:auto}
+#page .assistant-form{margin:12px 0;padding-inline:0}
+#page .assistant-form input{min-width:0}
+#page>.card{margin-bottom:18px}
+[hidden]{display:none!important}
+@media(max-width:1380px){.practice{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.investigation{grid-template-columns:1fr}.evidence img{max-height:300px}.metric-value{font-size:24px}}
+@media(max-width:680px){
+ .practice{grid-template-columns:1fr;gap:8px}.practice a{padding:10px}.practice img{width:62px}
+ .metric-value{font-size:clamp(18px,5vw,26px)}.metric{min-height:96px}
+ .investigation{padding:14px;gap:18px}.observations>div{font-size:13px}
+ .topbar{gap:6px;padding:10px}.topbar button,.topbar .button{font-size:12px;min-height:40px;padding:8px 11px}
+ .global-search{flex:1 1 100%;order:3}.topbar-date{display:none}
+ .table-wrapper th,.table-wrapper td{white-space:normal}.dialog .form-grid{grid-template-columns:1fr}
+ .assistant-form input{width:100%;min-width:0}.assistant-form{flex-wrap:wrap}
+ .page-intro h1{font-size:29px;line-height:1.14}
+ .badge{white-space:normal;text-align:left}
+ .list li>span:last-child{max-width:100%}
+}
+
+.topbar #export-button{display:inline-flex;margin-left:auto}
+.toast{pointer-events:none}
+@media(max-width:360px){.topbar #export-button,.topbar #assistant-button{padding-inline:8px}}
+
+.split-metrics{grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr))}
+.mini{min-width:0;overflow-wrap:anywhere}
+.card .list li>span:last-child{max-width:100%}
+.practice strong,.metric-label,.table-link{overflow-wrap:anywhere}
+@media(min-width:901px) and (max-width:1150px){.grid.three{grid-template-columns:1fr 1fr}}
